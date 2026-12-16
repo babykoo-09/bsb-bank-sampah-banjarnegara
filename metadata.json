@@ -1,0 +1,6 @@
+{
+  "name": "Bank Sampah Banjarnegara — Petasol, FASPOL & Portal Sirkular",
+  "description": "Platform demo Bank Sampah Banjarnegara (Desa Kasilib, Wanadadi) lengkap dengan data dummy operasional: katalog Petasol & mesin FASPOL, edukasi pilah plastik, portal perumahan BSU, pemesanan pembeli, monitoring IoT, buku kas, dan manajemen pekerja.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
