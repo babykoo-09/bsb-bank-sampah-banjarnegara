@@ -2,6 +2,7 @@
 
 import {
   ArrowLeft,
+  BookOpen,
   CheckCircle2,
   Home,
   KeyRound,
@@ -213,6 +214,15 @@ function MasukPortalInner() {
             <span className="hidden sm:inline font-display uppercase text-[var(--text-primary)] text-sm sm:text-base tracking-tight truncate">
               Bank Sampah Banjarnegara · Portal Akses
             </span>
+            <button
+              type="button"
+              onClick={() => router.push('/panduan')}
+              className="nav-box-item cursor-pointer px-2.5 sm:px-3"
+              aria-label="Buka Buku Panduan"
+            >
+              <BookOpen className="w-3.5 h-3.5 sm:mr-1.5" />
+              <span className="hidden sm:inline">Buku Panduan</span>
+            </button>
             <ThemeToggle compact />
           </div>
         </div>

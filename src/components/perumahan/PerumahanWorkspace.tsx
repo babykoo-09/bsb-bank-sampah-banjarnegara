@@ -470,6 +470,15 @@ export const PerumahanWorkspace: React.FC<PerumahanWorkspaceProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <Link
+              href="/panduan"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 cprep-btn-glass text-xs whitespace-nowrap shrink-0"
+              aria-label="Buku Panduan"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[var(--accent-text)]" />
+              <span className="hidden sm:inline">Panduan</span>
+            </Link>
+
             <button
               type="button"
               onClick={() => selectTab('ajukan')}

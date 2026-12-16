@@ -1,6 +1,6 @@
 'use client';
 
-import { Clock, MapPin, Menu, X } from 'lucide-react';
+import { BookOpen, Clock, MapPin, Menu, X } from 'lucide-react';
 import React, { useState } from 'react';
 import { useBsbPlatform } from '../../context/BsbPlatformContext';
 import Link, { useRouter } from '../../lib/router';
@@ -11,7 +11,8 @@ export type PublicNavKey =
   | 'beranda'
   | 'edukasi'
   | 'setor-plastik'
-  | 'kunjungan';
+  | 'kunjungan'
+  | 'panduan';
 
 interface PublicNavbarProps {
   activeNav: PublicNavKey;
@@ -93,6 +94,13 @@ export const PublicNavbar: React.FC<PublicNavbarProps> = ({
           >
             Kunjungan
           </Link>
+          <Link
+            href="/panduan"
+            className={activeNav === 'panduan' ? 'nav-box-item-active' : 'nav-box-item'}
+          >
+            <BookOpen className="w-3.5 h-3.5 mr-1.5 shrink-0" />
+            <span>Buku Panduan</span>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -156,6 +164,16 @@ export const PublicNavbar: React.FC<PublicNavbarProps> = ({
             } w-full justify-start`}
           >
             Kunjungan
+          </Link>
+          <Link
+            href="/panduan"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`${
+              activeNav === 'panduan' ? 'nav-box-item-active' : 'nav-box-item'
+            } w-full justify-start`}
+          >
+            <BookOpen className="w-3.5 h-3.5 mr-1.5 shrink-0" />
+            <span>Buku Panduan</span>
           </Link>
         </nav>
       )}
@@ -229,6 +247,12 @@ export const PublicFooter: React.FC<PublicFooterProps> = ({ onSelectCatalog }) =
               className="underline hover:text-[#FBBF24] transition-colors w-fit"
             >
               Booking Kunjungan &amp; Cek Tiket
+            </Link>
+            <Link
+              href="/panduan"
+              className="underline hover:text-[#FBBF24] transition-colors w-fit"
+            >
+              Buku Panduan Pengguna &amp; Role
             </Link>
           </div>
         </div>

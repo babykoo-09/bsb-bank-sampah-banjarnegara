@@ -14,6 +14,7 @@ import EdukasiPage from './pages/EdukasiPage';
 import PublicHomePage from './pages/HomePage';
 import KunjunganPage from './pages/KunjunganPage';
 import MasukPortalPage from './pages/MasukPage';
+import PanduanPage from './pages/PanduanPage';
 import PerumahanPage from './pages/PerumahanPage';
 import SetorPlastikPage from './pages/SetorPlastikPage';
 import WorkerFormPublicPage from './pages/WorkerFormPublicPage';
@@ -27,6 +28,7 @@ function ActiveRouteView() {
   if (normalized === '/edukasi') return <EdukasiPage />;
   if (normalized === '/setor-plastik') return <SetorPlastikPage />;
   if (normalized === '/kunjungan') return <KunjunganPage />;
+  if (normalized === '/panduan') return <PanduanPage />;
   if (normalized === '/masuk') return <MasukPortalPage />;
   if (normalized === '/pembeli') return <BuyerPortalPage />;
   if (normalized === '/perumahan') return <PerumahanPage />;

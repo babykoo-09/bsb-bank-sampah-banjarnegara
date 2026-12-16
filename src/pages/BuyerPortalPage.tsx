@@ -2,6 +2,7 @@
 
 import {
   ArrowLeft,
+  BookOpen,
   CreditCard,
   LogOut,
   Package,
@@ -360,6 +361,15 @@ export default function BuyerPortalPage() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => router.push('/panduan')}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs cprep-btn-secondary cursor-pointer whitespace-nowrap shrink-0"
+              aria-label="Buku Panduan"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[var(--accent-text)]" />
+              <span className="hidden sm:inline">Panduan</span>
+            </button>
             <ThemeToggle compact />
             <button
               type="button"
