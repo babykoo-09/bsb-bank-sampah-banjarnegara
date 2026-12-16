@@ -23,6 +23,7 @@ import {
   User,
   Users,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useRouter, useSearchParams } from '../lib/router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AdminPaymentsPanel } from '../components/phase3/AdminPaymentsPanel';
@@ -37,6 +38,12 @@ import { ProductPriceManager } from '../components/phase3/ProductPriceManager';
 import { RawStockProduction } from '../components/phase3/RawStockProduction';
 import { SalesPurchaseStats } from '../components/phase3/SalesPurchaseStats';
 import { WorkersManagerPanel } from '../components/phase3/WorkersManagerPanel';
+import {
+  BsbLoadingScreen,
+  prefersReducedMotion,
+  useDashboardIntroGate,
+} from '../components/shared/BsbLoadingScreen';
+import { BsbLogo } from '../components/shared/BsbLogo';
 import { ProfileAccountPanel } from '../components/shared/ProfileAccountPanel';
 import { ThemeToggle } from '../components/shared/ThemeToggle';
 import { useBsbPlatform } from '../context/BsbPlatformContext';
@@ -289,6 +296,11 @@ export default function AdminDashboardPage() {
   const isSecretary = userProfile?.role === 'sekretaris';
   const isStaff = userProfile?.role === 'admin' || isSecretary;
 
+  const introReady = useDashboardIntroGate(
+    Boolean(authReady && isStaff && userProfile),
+    1100,
+  );
+
   useEffect(() => {
     if (tabParam && ALL_VALID_TABS.has(tabParam as AdminTab)) {
       setActiveTab(tabParam as AdminTab);
@@ -437,11 +449,20 @@ export default function AdminDashboardPage() {
     setActiveTab(tab);
   };
 
-  if (!authReady || !isStaff || !userProfile) {
+  if (!authReady || !isStaff || !userProfile || !introReady) {
     return (
-      <div className="min-h-[100dvh] bg-[var(--bg)] flex items-center justify-center text-sm font-ui text-[var(--accent-text)]">
-        Memeriksa hak akses Dashboard Staf BSB...
-      </div>
+      <BsbLoadingScreen
+        title={isSecretary ? 'Portal Sekretaris BSB' : 'Dashboard Operasional BSB'}
+        subtitle="Bank Sampah Banjarnegara · Kasilib, Wanadadi"
+        statusText={
+          authReady && isStaff
+            ? isSecretary
+              ? 'Menyiapkan ruang administrasi sekretaris...'
+              : 'Menyiapkan dashboard operasional & produksi...'
+            : 'Memeriksa hak akses Dashboard Staf BSB...'
+        }
+        durationMs={1100}
+      />
     );
   }
 
@@ -554,11 +575,16 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[var(--bg)] text-[var(--text-primary)] flex flex-col">
+    <motion.div
+      initial={prefersReducedMotion() ? { opacity: 1 } : { opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      className="min-h-[100dvh] bg-[var(--bg)] text-[var(--text-primary)] flex flex-col"
+    >
       {/* Unified Top Navbar */}
       <header className="sticky top-0 z-30 bg-[var(--surface)] border-b border-[var(--border)]">
         <div className="px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => router.push('/')}
@@ -571,6 +597,7 @@ export default function AdminDashboardPage() {
             <span className="text-[var(--border)] font-bold hidden sm:inline">
               |
             </span>
+            <BsbLogo size="sm" />
             <span className="font-display font-bold text-[var(--text-primary)] text-xs sm:text-base uppercase tracking-wider truncate">
               {isSecretary ? 'Portal Sekretaris BSB' : 'Operasional BSB'}
             </span>
@@ -1296,7 +1323,7 @@ export default function AdminDashboardPage() {
           )}
         </main>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

@@ -13,9 +13,9 @@ import {
   Trash2,
   User,
   UserCheck,
-  Users,
 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
+import { BsbLogo } from '../components/shared/BsbLogo';
 import { ThemeToggle } from '../components/shared/ThemeToggle';
 import { useBsbPlatform } from '../context/BsbPlatformContext';
 import { useRouter } from '../lib/router';
@@ -196,6 +196,7 @@ export default function WorkerFormPublicPage() {
           </button>
 
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <BsbLogo size="sm" />
             <span className="font-display font-bold uppercase text-xs sm:text-sm text-[var(--text-primary)] tracking-tight truncate">
               Pendataan Diri Pekerja BSB
             </span>
@@ -305,9 +306,7 @@ export default function WorkerFormPublicPage() {
             >
               {/* Direct Form Header */}
               <div className="flex items-start gap-3 pb-4 border-b border-[var(--border)]">
-                <div className="w-10 h-10 rounded-md bg-[var(--accent)] text-[var(--on-accent)] flex items-center justify-center shrink-0">
-                  <Users className="w-5 h-5" />
-                </div>
+                <BsbLogo size="md" />
                 <div className="min-w-0">
                   <p className="font-ui text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-text)]">
                     Bank Sampah Banjarnegara · BSB Kasilib

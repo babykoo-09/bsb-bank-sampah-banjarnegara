@@ -50,6 +50,7 @@ import type {
   UserProfile,
 } from '../../types/bsb';
 import { DeliveryMapView } from '../phase2/DeliveryMapView';
+import { BsbLogo } from '../shared/BsbLogo';
 import { HousingPaymentsPanel } from '../shared/HousingPaymentsPanel';
 import { ProfileAccountPanel } from '../shared/ProfileAccountPanel';
 import { ThemeToggle } from '../shared/ThemeToggle';
@@ -448,7 +449,7 @@ export const PerumahanWorkspace: React.FC<PerumahanWorkspaceProps> = ({
       {/* Unified Top Navbar */}
       <header className="sticky top-0 z-30 bg-[var(--surface)] border-b border-[var(--border)] print-hidden">
         <div className="px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={onBackPublic}
@@ -459,6 +460,7 @@ export const PerumahanWorkspace: React.FC<PerumahanWorkspaceProps> = ({
               <span className="hidden sm:inline">Halaman Publik</span>
             </button>
             <span className="text-[var(--border)] font-bold hidden sm:inline">|</span>
+            <BsbLogo size="sm" />
             <span className="font-display font-normal uppercase text-[var(--text-primary)] text-xs sm:text-base truncate">
               Portal Perumahan BSB
             </span>

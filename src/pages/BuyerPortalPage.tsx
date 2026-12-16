@@ -9,11 +9,18 @@ import {
   Truck,
   User,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useRouter } from '../lib/router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { OrderCartCheckout } from '../components/phase2/OrderCartCheckout';
 import { OrderStatusTracker } from '../components/phase2/OrderStatusTracker';
 import { ProductCatalog } from '../components/phase2/ProductCatalog';
+import {
+  BsbLoadingScreen,
+  prefersReducedMotion,
+  useDashboardIntroGate,
+} from '../components/shared/BsbLoadingScreen';
+import { BsbLogo } from '../components/shared/BsbLogo';
 import { BuyerPaymentsPanel } from '../components/shared/BuyerPaymentsPanel';
 import { ProfileAccountPanel } from '../components/shared/ProfileAccountPanel';
 import { ThemeToggle } from '../components/shared/ThemeToggle';
@@ -82,6 +89,11 @@ export default function BuyerPortalPage() {
 
   const isAuthorizedBuyer =
     demoMode === 'buyer' || userProfile?.role === 'pembeli';
+
+  const introReady = useDashboardIntroGate(
+    Boolean(authReady && isAuthorizedBuyer && userProfile),
+    1100,
+  );
 
   useEffect(() => {
     if (!authReady) return;
@@ -208,11 +220,18 @@ export default function BuyerPortalPage() {
     setActiveTab(tab);
   };
 
-  if (!authReady || !isAuthorizedBuyer || !userProfile) {
+  if (!authReady || !isAuthorizedBuyer || !userProfile || !introReady) {
     return (
-      <div className="min-h-[100dvh] bg-[var(--bg)] flex items-center justify-center text-sm font-ui text-[var(--accent-text)]">
-        Memeriksa akses Portal Pembeli BSB...
-      </div>
+      <BsbLoadingScreen
+        title="Portal Pembeli BSB"
+        subtitle="Katalog Petasol, Mesin FASPOL & Pengiriman"
+        statusText={
+          authReady && isAuthorizedBuyer
+            ? 'Menyiapkan katalog produk & pesanan Anda...'
+            : 'Memeriksa akses Portal Pembeli BSB...'
+        }
+        durationMs={1100}
+      />
     );
   }
 
@@ -315,10 +334,15 @@ export default function BuyerPortalPage() {
   const activeNav = NAV_ITEMS.find((n) => n.key === activeTab);
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[var(--bg)] text-[var(--text-primary)]">
+    <motion.div
+      initial={prefersReducedMotion() ? { opacity: 1 } : { opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      className="min-h-[100dvh] flex flex-col bg-[var(--bg)] text-[var(--text-primary)]"
+    >
       <header className="sticky top-0 z-30 bg-[var(--surface)] border-b border-[var(--border)]">
         <div className="px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => router.push('/')}
@@ -329,6 +353,7 @@ export default function BuyerPortalPage() {
               <span className="hidden sm:inline">Halaman Publik</span>
             </button>
             <span className="text-[var(--border)] font-bold hidden sm:inline">|</span>
+            <BsbLogo size="sm" />
             <span className="font-display font-bold uppercase text-[var(--text-primary)] text-xs sm:text-base tracking-wider truncate">
               Portal Pembeli BSB
             </span>
@@ -514,6 +539,6 @@ export default function BuyerPortalPage() {
           )}
         </main>
       </div>
-    </div>
+    </motion.div>
   );
 }

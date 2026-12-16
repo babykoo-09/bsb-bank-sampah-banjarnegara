@@ -1,5 +1,10 @@
-import React from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import React, { useEffect, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import {
+  BsbLoadingScreen,
+  prefersReducedMotion,
+} from './components/shared/BsbLoadingScreen';
 import { BsbPlatformProvider } from './context/BsbPlatformContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { RouterProvider, usePathname } from './lib/router';
@@ -12,6 +17,8 @@ import MasukPortalPage from './pages/MasukPage';
 import PerumahanPage from './pages/PerumahanPage';
 import SetorPlastikPage from './pages/SetorPlastikPage';
 import WorkerFormPublicPage from './pages/WorkerFormPublicPage';
+
+const DASHBOARD_PATHS = new Set(['/admin', '/perumahan', '/pembeli']);
 
 function ActiveRouteView() {
   const pathname = usePathname();
@@ -28,13 +35,70 @@ function ActiveRouteView() {
   return <PublicHomePage />;
 }
 
+function AppShell() {
+  const pathname = usePathname();
+  const normalized = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  const [showSplash, setShowSplash] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    if (prefersReducedMotion()) return false;
+    if (DASHBOARD_PATHS.has(normalized)) return false;
+    return sessionStorage.getItem('bsb_splash_seen') !== '1';
+  });
+
+  useEffect(() => {
+    if (!showSplash) return;
+    const timer = window.setTimeout(() => {
+      sessionStorage.setItem('bsb_splash_seen', '1');
+      setShowSplash(false);
+    }, 950);
+    return () => window.clearTimeout(timer);
+  }, [showSplash]);
+
+  const dismissSplash = () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('bsb_splash_seen', '1');
+    }
+    setShowSplash(false);
+  };
+
+  return (
+    <AnimatePresence mode="wait">
+      {showSplash ? (
+        <motion.div
+          key="bsb-boot-splash"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <BsbLoadingScreen
+            title="Bank Sampah Banjarnegara"
+            subtitle="Desa Kasilib · Kec. Wanadadi · Kab. Banjarnegara"
+            statusText="Memuat platform sirkular BSB Kasilib..."
+            durationMs={950}
+            onSkip={dismissSplash}
+          />
+        </motion.div>
+      ) : (
+        <motion.div
+          key="bsb-app-shell"
+          initial={prefersReducedMotion() ? { opacity: 1 } : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.25 }}
+        >
+          <ActiveRouteView />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
         <BsbPlatformProvider>
           <RouterProvider>
-            <ActiveRouteView />
+            <AppShell />
           </RouterProvider>
         </BsbPlatformProvider>
       </ThemeProvider>

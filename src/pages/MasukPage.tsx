@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useRouter, useSearchParams } from '../lib/router';
 import React, { Suspense, useEffect, useState } from 'react';
+import { BsbLogo } from '../components/shared/BsbLogo';
 import { ThemeToggle } from '../components/shared/ThemeToggle';
 import { useBsbPlatform, type PortalTarget } from '../context/BsbPlatformContext';
 import { DEMO_QUICK_ACCOUNTS } from '../lib/localMockStore';
@@ -208,6 +209,7 @@ function MasukPortalInner() {
           </button>
 
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <BsbLogo size="sm" />
             <span className="hidden sm:inline font-display uppercase text-[var(--text-primary)] text-sm sm:text-base tracking-tight truncate">
               Bank Sampah Banjarnegara · Portal Akses
             </span>
@@ -258,6 +260,9 @@ function MasukPortalInner() {
 
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
+                <div className="mb-2.5">
+                  <BsbLogo size="md" />
+                </div>
                 <h1 className="font-display text-2xl sm:text-3xl uppercase text-[var(--text-primary)] leading-tight">
                   {mode === 'buyer'
                     ? 'Portal Pembeli BSB'

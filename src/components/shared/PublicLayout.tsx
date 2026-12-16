@@ -4,6 +4,7 @@ import { Clock, MapPin, Menu, X } from 'lucide-react';
 import React, { useState } from 'react';
 import { useBsbPlatform } from '../../context/BsbPlatformContext';
 import Link, { useRouter } from '../../lib/router';
+import { BsbLogo } from './BsbLogo';
 import { ThemeToggle } from './ThemeToggle';
 
 export type PublicNavKey =
@@ -58,9 +59,10 @@ export const PublicNavbar: React.FC<PublicNavbarProps> = ({
         <Link
           href="/"
           onClick={(e) => handleBrandOrBerandaClick(e)}
-          className="font-display text-xs sm:text-base uppercase tracking-tight text-[var(--text-primary)] truncate min-w-0"
+          className="flex items-center gap-2 sm:gap-2.5 font-display text-xs sm:text-base uppercase tracking-tight text-[var(--text-primary)] min-w-0"
         >
-          Bank Sampah Banjarnegara
+          <BsbLogo size="sm" />
+          <span className="truncate">Bank Sampah Banjarnegara</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-2 shrink-0">
@@ -170,9 +172,12 @@ export const PublicFooter: React.FC<PublicFooterProps> = ({ onSelectCatalog }) =
     <footer className="bg-[var(--surface-inverted)] text-[var(--on-inverted)] border-t border-[var(--border)] py-12">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 text-xs sm:text-sm">
         <div className="md:col-span-5 space-y-2.5">
-          <p className="font-display text-lg uppercase tracking-tight">
-            Bank Sampah Banjarnegara (BSB)
-          </p>
+          <div className="flex items-center gap-3">
+            <BsbLogo size="md" />
+            <p className="font-display text-base sm:text-lg uppercase tracking-tight">
+              Bank Sampah Banjarnegara (BSB)
+            </p>
+          </div>
           <p className="flex items-start gap-2 leading-relaxed text-white/85">
             <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#FBBF24]" />
             <span>
